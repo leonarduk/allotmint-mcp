@@ -24,16 +24,14 @@ public class AllotMintClientConfigTest {
   void createsDistinctNamedClientsWithoutChangingThePrimaryCandidate() {
     contextRunner
         .withPropertyValues("allotmint.api.post-read-timeout-seconds=75")
-        .run(
-            context -> {
-              assertThat(context).hasBean("allotMintRestClient");
-              assertThat(context).hasBean("allotMintPostRestClient");
-              assertThat(context).hasBean("researchAgentRestClient");
-              assertThat(context.getBeanNamesForType(RestClient.class)).hasSize(3);
-              assertThat(
-                      context.getBeanFactory().getBeanDefinition("allotMintRestClient").isPrimary())
-                  .isFalse();
-            });
+        .run(context -> {
+          assertThat(context).hasBean("allotMintRestClient");
+          assertThat(context).hasBean("allotMintPostRestClient");
+          assertThat(context).hasBean("researchAgentRestClient");
+          assertThat(context.getBeanNamesForType(RestClient.class)).hasSize(3);
+          assertThat(context.getBeanFactory().getBeanDefinition("allotMintRestClient").isPrimary())
+              .isFalse();
+        });
   }
 
   @Test

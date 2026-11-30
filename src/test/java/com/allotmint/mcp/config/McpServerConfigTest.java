@@ -39,22 +39,19 @@ class McpServerConfigTest {
 
   @Test
   void isInactiveWithoutTheHttpProfile() {
-    contextRunner.run(
-        context ->
-            assertThat(context.getBeanFactory().containsBeanDefinition("httpMcpSyncServer"))
-                .isFalse());
+    contextRunner.run(context ->
+        assertThat(context.getBeanFactory().containsBeanDefinition("httpMcpSyncServer")).isFalse());
   }
 
   @Test
   void registersHttpTransportBeansWhenTheHttpProfileIsActive() {
     contextRunner
         .withPropertyValues("spring.profiles.active=http")
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(WebMvcStreamableServerTransportProvider.class);
-              assertThat(context).hasSingleBean(RouterFunction.class);
-              assertThat(context).hasSingleBean(McpSyncServer.class);
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(WebMvcStreamableServerTransportProvider.class);
+          assertThat(context).hasSingleBean(RouterFunction.class);
+          assertThat(context).hasSingleBean(McpSyncServer.class);
+        });
   }
 
   @Test
@@ -63,22 +60,20 @@ class McpServerConfigTest {
     // start without the allotmint_files tool and without any config errors.
     contextRunner
         .withPropertyValues("spring.profiles.active=http")
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(McpSyncServer.class);
-              assertThat(context).hasNotFailed();
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(McpSyncServer.class);
+          assertThat(context).hasNotFailed();
+        });
   }
 
   @Test
   void registersTheResearchToolWhenEnabled() {
     contextRunner
         .withPropertyValues("spring.profiles.active=http", "allotmint.mcp.research.enabled=true")
-        .run(
-            context -> {
-              assertThat(context).hasSingleBean(McpSyncServer.class);
-              assertThat(context).hasNotFailed();
-            });
+        .run(context -> {
+          assertThat(context).hasSingleBean(McpSyncServer.class);
+          assertThat(context).hasNotFailed();
+        });
   }
 
   @Test

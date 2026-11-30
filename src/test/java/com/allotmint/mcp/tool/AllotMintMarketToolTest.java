@@ -171,11 +171,10 @@ class AllotMintMarketToolTest {
 
   @Test
   void missingAndUnsupportedActionsAreRejected() {
-    assertThatThrownBy(
-            () ->
-                specification
-                    .callHandler()
-                    .apply(null, new McpSchema.CallToolRequest("allotmint_market", Map.of())))
+    assertThatThrownBy(() ->
+            specification
+                .callHandler()
+                .apply(null, new McpSchema.CallToolRequest("allotmint_market", Map.of())))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessage("action is required");
 

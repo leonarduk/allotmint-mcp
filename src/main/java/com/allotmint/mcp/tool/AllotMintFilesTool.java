@@ -97,23 +97,20 @@ public final class AllotMintFilesTool {
 
     return McpServerFeatures.SyncToolSpecification.builder()
         .tool(tool)
-        .callHandler(
-            (exchange, request) -> {
-              Map<String, Object> args = request.arguments();
-              String action = requireString(args, "action");
-              if (action == null) {
-                return error("action is required; expected read, list, or search");
-              }
-              return switch (action) {
-                case "read" -> handleRead(args, resolvedRoot);
-                case "list" -> handleList(args, resolvedRoot);
-                case "search" -> handleSearch(args, resolvedRoot);
-                default ->
-                    error(
-                        "Unsupported action '%s'; expected read, list, or search"
-                            .formatted(action));
-              };
-            })
+        .callHandler((exchange, request) -> {
+          Map<String, Object> args = request.arguments();
+          String action = requireString(args, "action");
+          if (action == null) {
+            return error("action is required; expected read, list, or search");
+          }
+          return switch (action) {
+            case "read" -> handleRead(args, resolvedRoot);
+            case "list" -> handleList(args, resolvedRoot);
+            case "search" -> handleSearch(args, resolvedRoot);
+            default ->
+                error("Unsupported action '%s'; expected read, list, or search".formatted(action));
+          };
+        })
         .build();
   }
 

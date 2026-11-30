@@ -25,14 +25,13 @@ public final class AllotMintOwnersTool {
 
     return McpServerFeatures.SyncToolSpecification.builder()
         .tool(tool)
-        .callHandler(
-            (exchange, request) -> {
-              List<Map<String, Object>> owners = client.owners();
-              return McpSchema.CallToolResult.builder()
-                  .addTextContent("Found %d account owner(s)".formatted(owners.size()))
-                  .structuredContent(Map.of("owners", owners))
-                  .build();
-            })
+        .callHandler((exchange, request) -> {
+          List<Map<String, Object>> owners = client.owners();
+          return McpSchema.CallToolResult.builder()
+              .addTextContent("Found %d account owner(s)".formatted(owners.size()))
+              .structuredContent(Map.of("owners", owners))
+              .build();
+        })
         .build();
   }
 }

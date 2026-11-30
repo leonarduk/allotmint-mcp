@@ -64,33 +64,32 @@ public final class AllotMintMarketTool {
 
     return McpServerFeatures.SyncToolSpecification.builder()
         .tool(tool)
-        .callHandler(
-            (exchange, request) -> {
-              Map<String, Object> arguments = request.arguments();
-              String action = requireAction(arguments);
+        .callHandler((exchange, request) -> {
+          Map<String, Object> arguments = request.arguments();
+          String action = requireAction(arguments);
 
-              if (MOVERS.equals(action)) {
-                String tickers = optionalString(arguments, TICKERS);
-                if (tickers == null) {
-                  return error(
-                      "tickers is required for the movers action (comma-separated, e.g. "
-                          + "'AZN.L,VOD.L')");
-                }
-                return buildResult(action, client.marketMovers(tickers));
-              }
+          if (MOVERS.equals(action)) {
+            String tickers = optionalString(arguments, TICKERS);
+            if (tickers == null) {
+              return error(
+                  "tickers is required for the movers action (comma-separated, e.g. "
+                      + "'AZN.L,VOD.L')");
+            }
+            return buildResult(action, client.marketMovers(tickers));
+          }
 
-              Map<String, Object> result =
-                  switch (action) {
-                    case OVERVIEW -> client.marketOverview();
-                    case INDICES -> extractIndices(client.marketOverview());
-                    default ->
-                        throw new IllegalArgumentException(
-                            "Unsupported action '%s'; expected overview, movers, or indices"
-                                .formatted(action));
-                  };
+          Map<String, Object> result =
+              switch (action) {
+                case OVERVIEW -> client.marketOverview();
+                case INDICES -> extractIndices(client.marketOverview());
+                default ->
+                    throw new IllegalArgumentException(
+                        "Unsupported action '%s'; expected overview, movers, or indices"
+                            .formatted(action));
+              };
 
-              return buildResult(action, result);
-            })
+          return buildResult(action, result);
+        })
         .build();
   }
 

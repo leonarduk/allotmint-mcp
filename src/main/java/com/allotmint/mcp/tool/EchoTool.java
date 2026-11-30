@@ -30,13 +30,12 @@ public final class EchoTool {
 
     return McpServerFeatures.SyncToolSpecification.builder()
         .tool(tool)
-        .callHandler(
-            (exchange, request) -> {
-              String message = String.valueOf(request.arguments().get(MESSAGE));
-              return McpSchema.CallToolResult.builder()
-                  .textContent(List.of("You said: " + message))
-                  .build();
-            })
+        .callHandler((exchange, request) -> {
+          String message = String.valueOf(request.arguments().get(MESSAGE));
+          return McpSchema.CallToolResult.builder()
+              .textContent(List.of("You said: " + message))
+              .build();
+        })
         .build();
   }
 }
