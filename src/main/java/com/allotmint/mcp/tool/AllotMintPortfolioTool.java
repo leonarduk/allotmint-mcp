@@ -249,10 +249,8 @@ public final class AllotMintPortfolioTool {
     Map<String, Object> portfolio = client.portfolio(owner);
     List<Map<String, Object>> holdings =
         flatten(filteredAccounts(portfolio, accountType, currency));
-    holdings.sort(
-        (left, right) ->
-            decimal(right.get("market_value_gbp"))
-                .compareTo(decimal(left.get("market_value_gbp"))));
+    holdings.sort((left, right) ->
+        decimal(right.get("market_value_gbp")).compareTo(decimal(left.get("market_value_gbp"))));
 
     Map<String, Object> result = baseResult("holdings", owner, accountType, currency);
     result.put("as_of", portfolio.get("as_of"));
@@ -350,10 +348,8 @@ public final class AllotMintPortfolioTool {
       row.put("weight_pct", percentage(entry.getValue(), total));
       result.add(row);
     }
-    result.sort(
-        (left, right) ->
-            decimal(right.get("market_value_gbp"))
-                .compareTo(decimal(left.get("market_value_gbp"))));
+    result.sort((left, right) ->
+        decimal(right.get("market_value_gbp")).compareTo(decimal(left.get("market_value_gbp"))));
     return result;
   }
 

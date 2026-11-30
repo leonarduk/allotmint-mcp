@@ -53,47 +53,37 @@ class StdioMcpServerConfigTest {
   @Test
   void registersTheStdioServerBeanDefinitionByDefault() {
     contextRunner
-        .withInitializer(
-            context ->
-                context.addBeanFactoryPostProcessor(
-                    new LazyInitializationBeanFactoryPostProcessor()))
-        .run(
-            context ->
-                assertThat(context.getBeanFactory().containsBeanDefinition(BEAN_NAME)).isTrue());
+        .withInitializer(context ->
+            context.addBeanFactoryPostProcessor(new LazyInitializationBeanFactoryPostProcessor()))
+        .run(context ->
+            assertThat(context.getBeanFactory().containsBeanDefinition(BEAN_NAME)).isTrue());
   }
 
   @Test
   void omitsTheStdioServerBeanDefinitionWhenExplicitlyDisabled() {
     contextRunner
         .withPropertyValues("mcp.stdio.enabled=false")
-        .run(
-            context ->
-                assertThat(context.getBeanFactory().containsBeanDefinition(BEAN_NAME)).isFalse());
+        .run(context ->
+            assertThat(context.getBeanFactory().containsBeanDefinition(BEAN_NAME)).isFalse());
   }
 
   @Test
   void startsSuccessfullyWithFilesFeatureDisabledByDefault() {
     contextRunner
-        .withInitializer(
-            context ->
-                context.addBeanFactoryPostProcessor(
-                    new LazyInitializationBeanFactoryPostProcessor()))
-        .run(
-            context ->
-                assertThat(context.getBeanFactory().containsBeanDefinition(BEAN_NAME)).isTrue());
+        .withInitializer(context ->
+            context.addBeanFactoryPostProcessor(new LazyInitializationBeanFactoryPostProcessor()))
+        .run(context ->
+            assertThat(context.getBeanFactory().containsBeanDefinition(BEAN_NAME)).isTrue());
   }
 
   @Test
   void registersTheResearchToolWhenEnabled() {
     contextRunner
         .withPropertyValues("allotmint.mcp.research.enabled=true")
-        .withInitializer(
-            context ->
-                context.addBeanFactoryPostProcessor(
-                    new LazyInitializationBeanFactoryPostProcessor()))
-        .run(
-            context ->
-                assertThat(context.getBeanFactory().containsBeanDefinition(BEAN_NAME)).isTrue());
+        .withInitializer(context ->
+            context.addBeanFactoryPostProcessor(new LazyInitializationBeanFactoryPostProcessor()))
+        .run(context ->
+            assertThat(context.getBeanFactory().containsBeanDefinition(BEAN_NAME)).isTrue());
   }
 
   @Test
@@ -276,18 +266,17 @@ class StdioMcpServerConfigTest {
     GitHubClient unconfigured = mock(GitHubClient.class);
     when(unconfigured.validRepo()).thenReturn(false);
 
-    assertThatThrownBy(
-            () ->
-                StdioMcpServerConfig.selectTools(
-                    mock(AllotMintClient.class),
-                    researchAgentClient(),
-                    unconfigured,
-                    false,
-                    "",
-                    false,
-                    false,
-                    false,
-                    true))
+    assertThatThrownBy(() ->
+            StdioMcpServerConfig.selectTools(
+                mock(AllotMintClient.class),
+                researchAgentClient(),
+                unconfigured,
+                false,
+                "",
+                false,
+                false,
+                false,
+                true))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessageContaining("ALLOTMINT_MCP_GITHUB_REPO");
   }

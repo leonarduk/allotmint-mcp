@@ -37,28 +37,27 @@ public final class AllotMintHealthTool {
 
     return McpServerFeatures.SyncToolSpecification.builder()
         .tool(tool)
-        .callHandler(
-            (exchange, request) -> {
-              AllotMintHealthStatus status = client.health();
+        .callHandler((exchange, request) -> {
+          AllotMintHealthStatus status = client.health();
 
-              Map<String, Object> structured = new LinkedHashMap<>();
-              structured.put("reachable", status.reachable());
-              structured.put("baseUrl", status.baseUrl());
-              if (status.version() != null) {
-                structured.put("version", status.version());
-              }
+          Map<String, Object> structured = new LinkedHashMap<>();
+          structured.put("reachable", status.reachable());
+          structured.put("baseUrl", status.baseUrl());
+          if (status.version() != null) {
+            structured.put("version", status.version());
+          }
 
-              String summary =
-                  status.reachable()
-                      ? "AllotMint backend reachable at %s (version %s)"
-                          .formatted(status.baseUrl(), status.version())
-                      : "AllotMint backend at %s is not reachable".formatted(status.baseUrl());
+          String summary =
+              status.reachable()
+                  ? "AllotMint backend reachable at %s (version %s)"
+                      .formatted(status.baseUrl(), status.version())
+                  : "AllotMint backend at %s is not reachable".formatted(status.baseUrl());
 
-              return McpSchema.CallToolResult.builder()
-                  .addTextContent(summary)
-                  .structuredContent(structured)
-                  .build();
-            })
+          return McpSchema.CallToolResult.builder()
+              .addTextContent(summary)
+              .structuredContent(structured)
+              .build();
+        })
         .build();
   }
 }

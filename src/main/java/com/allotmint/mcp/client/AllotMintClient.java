@@ -122,12 +122,11 @@ public class AllotMintClient {
     List<Map<String, Object>> response =
         restClient
             .get()
-            .uri(
-                builder ->
-                    builder
-                        .pathSegment("portfolio", owner, "sectors")
-                        .queryParam("as_of", asOf.toString())
-                        .build())
+            .uri(builder ->
+                builder
+                    .pathSegment("portfolio", owner, "sectors")
+                    .queryParam("as_of", asOf.toString())
+                    .build())
             .retrieve()
             .onStatus(HttpStatusCode::isError, this::mapError)
             .body(LIST_RESPONSE);
@@ -215,9 +214,8 @@ public class AllotMintClient {
     List<Map<String, Object>> response =
         restClient
             .get()
-            .uri(
-                builder ->
-                    builder.pathSegment("instrument", "search").queryParam("q", query).build())
+            .uri(builder ->
+                builder.pathSegment("instrument", "search").queryParam("q", query).build())
             .retrieve()
             .onStatus(HttpStatusCode::isError, this::mapError)
             .body(LIST_RESPONSE);
@@ -233,13 +231,12 @@ public class AllotMintClient {
     Map<String, Object> response =
         restClient
             .get()
-            .uri(
-                builder ->
-                    builder
-                        .pathSegment("instrument")
-                        .queryParam("ticker", ticker)
-                        .queryParam("format", "json")
-                        .build())
+            .uri(builder ->
+                builder
+                    .pathSegment("instrument")
+                    .queryParam("ticker", ticker)
+                    .queryParam("format", "json")
+                    .build())
             .retrieve()
             .onStatus(HttpStatusCode::isError, this::mapError)
             .body(OBJECT_MAP);
@@ -261,9 +258,8 @@ public class AllotMintClient {
     List<Map<String, Object>> response =
         restClient
             .get()
-            .uri(
-                builder ->
-                    builder.pathSegment("api", "quotes").queryParam("symbols", ticker).build())
+            .uri(builder ->
+                builder.pathSegment("api", "quotes").queryParam("symbols", ticker).build())
             .retrieve()
             .onStatus(HttpStatusCode::isError, this::mapError)
             .body(LIST_RESPONSE);
@@ -294,19 +290,17 @@ public class AllotMintClient {
     Map<String, Object> response =
         restClient
             .get()
-            .uri(
-                builder -> {
-                  builder.pathSegment("data-quality", "issues");
-                  // Skip null/blank values so a direct caller can't emit empty query
-                  // parameters like ?type=; the tool layer already filters these.
-                  filters.forEach(
-                      (name, value) -> {
-                        if (value != null && !value.isBlank()) {
-                          builder.queryParam(name, value);
-                        }
-                      });
-                  return builder.build();
-                })
+            .uri(builder -> {
+              builder.pathSegment("data-quality", "issues");
+              // Skip null/blank values so a direct caller can't emit empty query
+              // parameters like ?type=; the tool layer already filters these.
+              filters.forEach((name, value) -> {
+                if (value != null && !value.isBlank()) {
+                  builder.queryParam(name, value);
+                }
+              });
+              return builder.build();
+            })
             .retrieve()
             .onStatus(HttpStatusCode::isError, this::mapError)
             .body(OBJECT_MAP);
@@ -326,9 +320,8 @@ public class AllotMintClient {
     Map<String, Object> response =
         restClient
             .get()
-            .uri(
-                builder ->
-                    builder.pathSegment("data-quality", "issues", issueId, "preview").build())
+            .uri(builder ->
+                builder.pathSegment("data-quality", "issues", issueId, "preview").build())
             .retrieve()
             .onStatus(HttpStatusCode::isError, this::mapError)
             .body(OBJECT_MAP);
